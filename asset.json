@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.1.0/asset.schema.json",
+  "schema": 1,
+  "name": "stone",
+  "title": "Stone",
+  "description": "One adjustable stone for Blender: pebbles, river cobbles, fieldstones, flat slabs, broken rock and boulders.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/stone",
+  "blender": {
+    "tested": "5.3"
+  },
+  "release_files": {
+    "Stone - Hero.blend": {
+      "size": 118760465,
+      "sha256": "1356d0b5cb1131a9f2959d1423e6544c7094e50e5eda15b3d5f123cd095c1f8b"
+    }
+  }
+}
