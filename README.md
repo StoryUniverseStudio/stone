@@ -14,8 +14,7 @@ One adjustable stone for Blender: pebbles, river cobbles, fieldstones, flat slab
 ## Quick start
 
 1. **For an adjustable one,** open `Stone.blend`, or append the **Stone** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
-2. **For the Hero file,** see [Getting the Hero file](#getting-the-hero-file). It's too big to keep in git.
-3. **For a ready-made one,** append it from the Hero, Standard or Background file.
+3. **For a common size,** use the settings under [Common sizes](#common-sizes).
 4. Replace the placeholder **Stone** material with [Weathered stone](https://github.com/StoryUniverseStudio/stone-weathered), which is what the pictures here show, or with your own.
 
 The origin is in the middle of the stone.
@@ -38,8 +37,13 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Stone | The material |
 | Detail | Hero, Standard or Background |
 
+## Common sizes
 
-## Ready-made pieces
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "fieldstone-220:Hero"
+```
 
 | Piece | Length | Shape |
 |---|---|---|
@@ -52,17 +56,17 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Fire ring stone 200, 230, 180 | 18 to 23 cm | Sooty on the +X side |
 | Boulder 1200 | 1.2 m | Large and lumpy |
 
-Names, sizes and origins match in every file, so you can swap one level for another.
+Names, sizes and origins match at every level, so you can swap one level for another.
 
 ## Detail levels
 
 ![Hero, Standard and Background versions](images/detail-levels.jpg)
 
-| Level | File | Faces on Fieldstone 220 |
-|---|---|---|
-| Hero | `Stone - Hero.blend` | About 196,600 |
-| Standard | `Stone - Standard.blend` | 2,166 |
-| Background | `Stone - Background.blend` | 150 |
+| Level | Faces on Fieldstone 220 |
+||---|---|
+| Hero | About 196,600 |
+| Standard | 2,166 |
+| Background | 150 |
 
 ![Close-up at Hero detail](images/close-up.jpg)
 
@@ -72,20 +76,9 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 - For other materials there's a simple UV map called `UVMap`, projected from six sides, where one unit is 1 metre. It has seams.
 - Three point attributes, from 0 to 1, are there for your material to use: `wear` on the edges, `cavity` in cracks, and `soot`.
 
-## Getting the Hero file
+## Changing the design
 
-`Stone - Hero.blend` is 119 MB, so it's attached to the [release](https://github.com/StoryUniverseStudio/stone/releases) and doesn't come with a clone. Either:
-
-- **Use the tool:** put [Asset format](https://github.com/StoryUniverseStudio/asset-format) beside this folder and run `python3 asset-format/asset_tool.py fetch stone`. It downloads the file and checks it.
-- **Or by hand:** download `Stone.-.Hero.blend` from the release, rename it to `Stone - Hero.blend`, and put it in this folder.
-
-## Rebuilding it
-
-The scripts that make these files are in `source`. From this folder, run:
-
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -115,5 +108,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.0.1:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.0.0:** first version

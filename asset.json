@@ -1,29 +1,159 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "stone",
   "title": "Stone",
   "description": "One adjustable stone for Blender: pebbles, river cobbles, fieldstones, flat slabs, broken rock and boulders.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/stone",
-  "tags": [
-    "boulder",
-    "cobble",
-    "nature",
-    "pebble",
-    "rock",
-    "stone"
-  ],
+  "tags": ["boulder", "cobble", "nature", "pebble", "rock", "stone"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
-  "release_files": {
-    "Stone - Hero.blend": {
-      "size": 118760465,
-      "sha256": "1356d0b5cb1131a9f2959d1423e6544c7094e50e5eda15b3d5f123cd095c1f8b"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "fieldstone-220", "name": "Fieldstone 220", "offer": {"kind": "node_group", "name": "Stone"}, "settings": {"Seed": 1}},
+    {
+      "id": "fieldstone-260",
+      "name": "Fieldstone 260",
+      "offer": {"kind": "node_group", "name": "Stone"},
+      "settings": {"Seed": 2, "Length": 0.26, "Width": 0.2, "Height": 0.15, "Roundness": 0.35}
+    },
+    {
+      "id": "cobble-170",
+      "name": "Cobble 170",
+      "offer": {"kind": "node_group", "name": "Stone"},
+      "settings": {"Seed": 3, "Length": 0.17, "Width": 0.14, "Height": 0.1, "Roundness": 1.0, "Chips": 0.1, "Cracks": 0.0}
+    },
+    {
+      "id": "pebble-50",
+      "name": "Pebble 50",
+      "offer": {"kind": "node_group", "name": "Stone"},
+      "settings": {"Seed": 4, "Length": 0.05, "Width": 0.04, "Height": 0.028, "Roundness": 0.95, "Chips": 0.0, "Cracks": 0.0}
+    },
+    {
+      "id": "broken-rock-240",
+      "name": "Broken rock 240",
+      "offer": {"kind": "node_group", "name": "Stone"},
+      "settings": {"Seed": 5, "Length": 0.24, "Width": 0.2, "Height": 0.17, "Roundness": 0.05, "Chips": 0.8, "Cracks": 0.5}
+    },
+    {
+      "id": "flat-stone-380",
+      "name": "Flat stone 380",
+      "offer": {"kind": "node_group", "name": "Stone"},
+      "settings": {"Seed": 6, "Length": 0.38, "Width": 0.3, "Height": 0.05, "Flat faces": 0.9}
+    },
+    {
+      "id": "fire-ring-stone-200",
+      "name": "Fire ring stone 200",
+      "offer": {"kind": "node_group", "name": "Stone"},
+      "settings": {"Seed": 7, "Length": 0.2, "Width": 0.24, "Height": 0.14, "Soot": 0.8, "Cracks": 0.4}
+    },
+    {
+      "id": "fire-ring-stone-230",
+      "name": "Fire ring stone 230",
+      "offer": {"kind": "node_group", "name": "Stone"},
+      "settings": {"Seed": 8, "Length": 0.23, "Width": 0.19, "Height": 0.16, "Soot": 0.7, "Cracks": 0.6, "Roundness": 0.35}
+    },
+    {
+      "id": "fire-ring-stone-180",
+      "name": "Fire ring stone 180",
+      "offer": {"kind": "node_group", "name": "Stone"},
+      "settings": {"Seed": 9, "Length": 0.18, "Width": 0.26, "Height": 0.12, "Soot": 1.0, "Cracks": 0.3, "Roundness": 0.6}
+    },
+    {
+      "id": "boulder-1200",
+      "name": "Boulder 1200",
+      "offer": {"kind": "node_group", "name": "Stone"},
+      "settings": {"Seed": 10, "Length": 1.2, "Width": 0.95, "Height": 0.7, "Lumps": 0.8}
     }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Stone",
+        "kind": "node_group",
+        "file": "Stone.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {"name": "Length", "type": "number", "unit": "m", "default": 0.22, "min": 0.01, "max": 5.0},
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.17, "min": 0.01, "max": 5.0},
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.13, "min": 0.005, "max": 5.0},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different stone for each number"},
+          {
+            "name": "Roundness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.45,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "0 is freshly broken, 1 is worn smooth by a river"
+          },
+          {
+            "name": "Flat faces",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.15,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Flattens the top and the underside"
+          },
+          {
+            "name": "Lumps",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Broad, uneven swellings"
+          },
+          {
+            "name": "Roughness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Small, gritty bumps"
+          },
+          {
+            "name": "Chips",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.4,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Pieces knocked off the edges"
+          },
+          {
+            "name": "Cracks",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.25,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Hero and Standard only"
+          },
+          {
+            "name": "Soot",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Smoke black on the +X side, which should face the fire"
+          }
+        ],
+        "slots": ["Stone"],
+        "attributes": ["UVMap", "cavity", "soot", "wear"]
+      },
+      {"name": "Stone", "kind": "object", "file": "Stone.blend"}
+    ]
   }
 }
